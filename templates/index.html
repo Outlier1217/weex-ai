@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WEEX AI Dashboard</title>
+<style>
+body { background:#0f172a; color:#e5e7eb; font-family:Arial }
+h2 { color:#38bdf8 }
+button { padding:10px 20px; font-size:16px; margin-bottom:10px }
+table { width:100%; border-collapse:collapse }
+th,td { border:1px solid #334155; padding:8px; text-align:center }
+</style>
+</head>
+
+<body>
+
+<h2>📈 WEEX AI – Zone Based Trading</h2>
+
+<h3>
+🟢 BTC Live Price:
+{% if price %}
+    ${{ "%.2f"|format(price) }}
+{% else %}
+    Loading...
+{% endif %}
+</h3>
+
+<form method="POST" action="/generate">
+    <button>⚡ Generate AI Signal</button>
+</form>
+
+<table>
+<tr>
+<th>Action</th><th>Entry</th><th>SL</th><th>TP</th>
+<th>Confidence</th><th>Time</th><th>Zone</th>
+</tr>
+
+{% for t in trades %}
+<tr>
+<td>{{t[0]}}</td>
+<td>{{t[1]}}</td>
+<td>{{t[2]}}</td>
+<td>{{t[3]}}</td>
+<td>
+{% if t[4] < 1 %}
+    {{ "%.2f"|format(t[4] * 100) }}%
+{% else %}
+    {{ "%.2f"|format(t[4]) }}%
+{% endif %}
+</td>
+<td>{{t[5]}}</td>
+<td>{{t[6]}}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
